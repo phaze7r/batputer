@@ -1238,22 +1238,26 @@ Item {
             }
           }
 
-          TextArea {
-            id: noteArea
+          ScrollView {
             Layout.fillWidth: true
             Layout.fillHeight: true
-            textFormat: TextEdit.PlainText
-            placeholderText: "Type notes, thoughts, tasks, code snippets here..."
-            font.family: Style.font.family
-            font.pixelSize: Style.font.body
-            color: Color.foreground
-            wrapMode: TextEdit.WordWrap
-            onTextChanged: noteSaveTimer.restart()
-            background: Rectangle {
-              radius: Style.space(4)
-              color: Color.background
-              border.color: Color.muted
-              border.width: 1
+            clip: true
+
+            TextArea {
+              id: noteArea
+              textFormat: TextEdit.PlainText
+              placeholderText: "Type notes, thoughts, tasks, code snippets here..."
+              font.family: Style.font.family
+              font.pixelSize: Style.font.body
+              color: Color.foreground
+              wrapMode: TextEdit.WordWrap
+              onTextChanged: noteSaveTimer.restart()
+              background: Rectangle {
+                radius: Style.space(4)
+                color: Color.background
+                border.color: Color.muted
+                border.width: 1
+              }
             }
           }
 
