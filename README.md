@@ -1,194 +1,216 @@
-# 🦇 BatPuter v3.1 — Wayne Tech Tactical Productivity HUD
+# BatPuter v4.0 — Wayne Tech Tactical Productivity HUD
 
-[![Omarchy Plugin](https://img.shields.io/badge/Omarchy-Plugin-00d2ff.svg)](https://omarchyplugins.com)
-[![Release](https://img.shields.io/badge/Release-v3.1.0-blue.svg)](https://github.com/phaze7r/batputer/releases)
+[![Omarchy Plugin](https://img.shields.io/badge/Omarchy-Plugin-00d2ff.svg)](https://omarchyplugins.com/plugin.html?id=batputer)
+[![Release](https://img.shields.io/badge/Release-v4.0.0-brightgreen.svg)](https://github.com/phaze7r/batputer/releases)
 [![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20Wayland%20%7C%20Hyprland-blueviolet.svg)](https://omarchy.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 > *"The Batcomputer is online, Master Wayne."*  
-> **BatPuter** is a Gotham-themed tactical daily productivity HUD for the [Omarchy](https://omarchy.org) Linux desktop. Manage your daily agendas, organize tactical to-do lists, log forensic notes, execute customizable patrol sprints with a perimeter Batarang chronometer, monitor live system telemetry, and export daily standup debriefs — all styled like the World's Greatest Detective's Batcave terminal.
+> **BatPuter** is a Gotham-themed tactical productivity HUD for the [Omarchy](https://omarchy.org) desktop shell. It pairs a vector-drawn Dark Knight Batarang chronometer with target-locked case files, an interactive offline **Alfred Tactical AI Console**, live system telemetry, forensic notes with autosave, multi-language `i18n`, and one-click standup debrief export.
 
 <p align="center">
-  <img src="assets/black_Preview_v3.png" alt="BatPuter HUD Dark Theme" width="48%">
-  <img src="assets/white_Preview_v3.png" alt="BatPuter HUD Light Theme" width="48%">
+  <img src="assets/black_Preview_v4.png" alt="BatPuter v4.0 Dark Theme" width="48%">
+  <img src="assets/white_Preview_v4.png" alt="BatPuter v4.0 Light Theme" width="48%">
+</p>
+
+### Bar Widget States
+<p align="center">
+  <img src="assets/ss_v4_bar_idle.png" alt="Idle Bar Widget" width="24%">
+  &nbsp;&nbsp;
+  <img src="assets/ss_v4_bar_patrol.png" alt="Active Patrol with Countdown" width="32%">
+  &nbsp;&nbsp;
+  <img src="assets/ss_v4_bar_signal.png" alt="Bat-Signal Halo Active" width="24%">
 </p>
 
 ---
 
-## 📑 Table of Contents
+## Table of Contents
 
-- [Interface Gallery](#-interface-gallery)
-- [What's New in v3.1](#-whats-new-in-v31)
-- [Key Features](#-key-features)
-- [Controls & Keybindings](#-controls--keybindings)
-- [Installation](#-installation)
-- [IPC & Scripting Commands](#-ipc--scripting-commands)
-- [Architecture & Files](#-architecture--files)
-- [Uninstallation](#-uninstallation)
-- [License](#-license)
+- [Interface Gallery](#interface-gallery)
+- [What's New in v4.0](#whats-new-in-v40)
+- [Key Features](#key-features)
+- [Ask Alfred Console Commands](#ask-alfred-console-commands)
+- [Controls & Keybindings](#controls--keybindings)
+- [Installation & Updates](#installation--updates)
+- [IPC & Scripting Commands](#ipc--scripting-commands)
+- [Localization (i18n)](#localization-i18n)
+- [Security & Dependencies](#security--dependencies)
+- [Architecture & Files](#architecture--files)
+- [Uninstallation](#uninstallation)
+- [License](#license)
 
 ---
 
-## 📸 Interface Gallery
+## Interface Gallery
 
-### ⏱ v3.1 Tactical Batarang Chronometer (Light & Dark)
 <p align="center">
-  <img src="assets/ss_darktheme_v3.1_updated_pomodoro_clock.png" alt="v3.1 Dark Theme Batarang Clock" width="48%">
-  <img src="assets/ss_lighttheme_v3.1_updated_pomodoro_clock.png" alt="v3.1 Light Theme Batarang Clock" width="48%">
-</p>
-
-### 📂 Tactical Operations & Intelligence Tabs
-<p align="center">
-  <img src="assets/ss_cases_tab.png" alt="Case Files Tab" width="48%">
-  <img src="assets/ss_notes_tab.png" alt="Forensic Notes Tab" width="48%">
+  <img src="assets/ss_v4_cases_tab.png" alt="Case Files Tab with Filter Pills and Target Lock" width="48%">
+  <img src="assets/ss_v4_notes_tab.png" alt="Forensic Notes Tab" width="48%">
 </p>
 <p align="center">
-  <img src="assets/ss_alfred_tab.png" alt="Alfred Comms Tab" width="48%">
-  <img src="assets/ss_dashbaord_tab.png" alt="Mission Dashboard Tab" width="48%">
+  <img src="assets/ss_v4_alfred_tab.png" alt="Interactive Alfred Tactical AI Console" width="48%">
+  <img src="assets/ss_v4_dashboard_tab.png" alt="Mission Dashboard & System Controls" width="48%">
 </p>
 
 ---
 
-## 🚀 What's New in v3.1
+## What's New in v4.0
 
-* **🦇 Authentic Dark Knight Batarang Chronometer**: Replaced the circular radar clock with an exact vector-drawn Dark Knight Batarang silhouette. The glowing outer perimeter dynamically sweeps and depletes as patrol time counts down.
-* **🎛 Unified Tactical Control Dock**: Consolidated presets and steppers into an ultra-clean, ergonomic 2-row control system (`[-5m]` `[15m]` `[25m]` `[45m]` `[60m]` `[+5m]` + Primary Action Trigger).
-* **🔔 Synthesized Wayne Tech Chime**: Upgraded alert sound to a rich, high-gain 3-tone chime sequence with PipeWire (`pw-play`) and PulseAudio (`paplay`) fallbacks.
-* **🌓 Theme-Adaptive Desktop Notifications**: Dynamic contrast detection for desktop toasts (uses pure black cowl icon on light themes and crisp white cowl icon on dark themes).
-* **🛡 Security & Marketplace Compliance**: `Text.PlainText` enforcement everywhere; writes go through the shell's native atomic file writer (`FileView` / temp-write + rename); reads go through `bat_read.py`, a bounded `O_NOFOLLOW | O_NONBLOCK` descriptor helper that `fstat`-verifies a regular file and rejects anything over the byte cap before it reaches the sanitized JSON parser.
-
----
-
-## ⚡ Key Features
-
-### ⏱ Tactical Patrol Focus Engine (Pomodoro)
-- **Authentic Batarang Perimeter Timer**: Outer blade silhouette glows and acts as an exact progress meter during patrol focus and rest cycles.
-- **Unified Duration Dock**: Instant 1-click selection for presets (`15m`, `25m`, `45m`, `60m`) or micro-adjustments via inline `[-5m]` and `[+5m]` steppers.
-- **Zero-Shift Radial Progress Ring**: Bar icon features a non-shifting circular progress arc on the main status bar.
-- **🔔 Wayne Tech Finish Chime**: Rich audio alert (`bat_finish.wav`) triggers upon session completion.
-
-### ⚡ Animated Bat-Signal Beacon
-- Toggle the Bat-Signal mode from the dashboard to illuminate the status bar icon with an animated golden searchlight aura halo (`#ffd60a`) with rhythmic breathing pulse effects.
-
-### 📊 Daily Mission Dashboard & Quick Controls
-- **Live Task Overview**: Real-time counter of Active vs Resolved cases.
-- **`Clear Done`**: One-click cleanup to purge all checked-off cases.
-- **`Copy Standup`**: Formats today's completed cases, active tasks, patrol focus time, and notes into clean Markdown and copies it straight to your clipboard (`wl-copy`).
-- **Tactical System Grid**: One-click controls for Bat-Signal Beacon, Audio Mute, Night Light, Screenshot, Screen Lock, and Shell Reload.
-
-### 🏆 Detective Ranks & Daily Streaks
-- **Daily Focus Streaks**: Tracks consecutive daily focus sessions (`🔥 5d Streak`).
-- **Detective Progression**: Earn higher detective ranks as you complete missions:
-  - 🥋 *Cadet Investigator* (0–2 sessions)
-  - 🔍 *Gotham Detective* (3–9 sessions)
-  - 🦇 *Caped Crusader* (10–24 sessions)
-  - 🌌 *The Dark Knight* (25+ sessions)
-
-### 📈 Live Batcave Telemetry HUD
-- High-contrast, prominent real-time monitors built directly into the HUD header:
-  - **CPU Load**: Live load average from `/proc/loadavg`.
-  - **RAM Usage**: Real-time memory percentage from `/proc/meminfo`.
-  - **Disk Space**: Partition utilization from root mount.
-  - **Network Speeds**: Live Download (`↓`) and Upload (`↑`) rates from `/proc/net/dev`.
-  - **Wayne Secure Link**: Quantum encryption status indicator.
-
-### 📂 Active Case Files & Objective Tracking
-- Threat-level priority classifications:
-  - 🔴 `OMEGA` (Critical)
-  - 🟠 `ALPHA` (High)
-  - 🟡 `BETA` (Medium)
-  - 🟢 `GAMMA` (Low)
-- One-click task resolution with tactical strike-through and minimal `Del` action.
-
-### 📝 Simplified 3-Category Forensic Notes
-- Fixed, reliable 3-category scratchpad:
-  - `Daily Log`
-  - `Scratchpad`
-  - `Snippets`
-- **`Promote to Case`**: Promotes any note line or thought directly into an active `ALPHA` case file with one click.
-- Live character counter and instant autosave.
-
-### 🦇 Theme-Adaptive Cowl Silhouette
-- Solid-fill, anti-aliased Dark Knight cowl icon that automatically shifts to crisp white on dark bars and deep black on light bars based on ambient background luminance.
+- **Target-Locked Active Objectives:** Pin any active case (`◈` / `◎`) directly onto the **Patrol** chronometer, or let BatPuter auto-select your highest-threat dossier (`OMEGA > ALPHA > BETA > GAMMA`), complete with a one-click `✓ Done` action and live bar tooltip integration.
+- **Interactive Alfred Tactical AI Console:** Upgraded the Alfred tab into a command console with instant offline tactical deductions (`sitrep`, `next`, `plan`, `vitals`, `case: <task>`, `note: <entry>`), quick action chips, persistent preference toggles (**Auto Check-ins**, **Audio Chimes**, **Bar Timer**), and **Copy Brief & Launch Agent** (streams your tactical brief via `wl-copy` stdin and launches `omarchy agent` with zero private data in `argv`).
+- **Live Bar Countdown Pill:** Optional compact countdown readout (`24:44`) next to the cowl icon and radial progress ring while a patrol sprint is running (toggleable in Alfred tab, `shell.json`, or IPC).
+- **Case Filters & Empty States:** Filter Case Files by `All`, `Active`, or `Resolved` with live localized counters.
+- **Omarchy Marketplace & Shell Compliance Overhaul:**
+  - Switched all color bindings to `Commons.Color.*` (zero `QColor` errors in `omarchy agent look plugin`).
+  - Added full `i18n/en.json` catalog via `Commons.Translations` and `Commons.I18n.formatNumber(...)`.
+  - Respects `omarchy toggle animations` via `Style.duration(...)` across every animation in `BatmanMaskIcon.qml` and `HudContent.qml`.
+  - Eliminated idle 1Hz polling: `patrolTimer` runs only while counting down, and `checkInTimer` ticks once per minute only when check-ins are enabled.
+  - Replaced hardcoded plugin paths with relative `Qt.resolvedUrl(...)` resolution.
+  - Added `Storage.neutralizeMarkup(...)` defense-in-depth on every dynamic tooltip and notification sink.
+  - Modularized the HUD into `HudContent.qml` with `Alt+1`..`Alt+5` tab switching and `Space` timer toggle.
+  - Expanded automated regression tests in `test_bat_read.py` (descriptor bounds, symlink/FIFO rejection, manifest & `i18n`, QML safety invariants, and `Storage.js` runtime tests).
 
 ---
 
-## 🎮 Controls & Keybindings
+## Key Features
+
+- **Dark Knight Batarang Chronometer:** Vector-drawn Batarang silhouette whose perimeter sweeps down as patrol or rest sessions elapse, paired with a unified duration dock (`-5m`, `15m`, `25m`, `45m`, `60m`, `+5m`).
+- **Target-Locked Case Files:** Threat-classified objectives (`OMEGA`, `ALPHA`, `BETA`, `GAMMA`) with filter pills, target-lock pinning, strike-through completion, and one-click cleanup.
+- **Forensic Notes:** 3-category scratchpad (`Daily Log`, `Scratchpad`, `Snippets`) with width-bound wrapping, debounced autosave, live character count, and `Promote to Case`.
+- **Live Batcave Telemetry:** Real-time CPU load (`/proc/loadavg`), RAM usage (`/proc/meminfo`), root disk utilization (`df -h /`), and network throughput (`/proc/net/dev`).
+- **Standup Debrief Export:** Clean Markdown debrief including active target lock, resolved/active dossiers, patrol totals, and Daily Log summary copied securely via `wl-copy` stdin.
+- **Theme-Adaptive Cowl & Bat-Signal Beacon:** Pure white/black cowl adapts automatically to dark and light themes; Bat-Signal mode activates a pulsing golden searchlight halo on the bar.
+
+---
+
+## Ask Alfred Console Commands
+
+Run any command in the **Alfred** tab (or click the quick chips):
+
+| Input | Action |
+| :--- | :--- |
+| `sitrep` / `status` / `report` | Summarizes rank, active/resolved counts, high-threat count, focus time, streak, and timer state. |
+| `next` / `focus` / `target` | Selects the top unresolved objective and engages Target Lock on the Patrol chronometer. |
+| `plan` / `sprint` | Builds a prioritized 25m patrol sequence for up to your top 4 active cases. |
+| `vitals` / `telemetry` | Reports live CPU, RAM, Disk, and Network rates with headroom guidance. |
+| `case: <title>` | Immediately creates a new `ALPHA` dossier in Case Files. |
+| `note: <entry>` | Appends a bulleted line directly to your **Daily Log**. |
+| **Copy Brief & Launch Agent** | Copies the full tactical brief to clipboard (`wl-copy` stdin) and runs `omarchy agent`. |
+
+---
+
+## Controls & Keybindings
 
 | Action | Shortcut / Control |
 | :--- | :--- |
 | **Toggle BatPuter HUD** | Left-Click Bar Icon / Omarchy Bar Slot shortcut (`SUPER + CTRL + 1..9`) |
-| **Start / Pause Patrol Timer** | Right-Click Bar Icon |
+| **Start / Pause Patrol** | Right-Click Bar Icon (or `Space` while on Patrol tab) |
 | **Reset Patrol Timer** | Middle-Click Bar Icon |
-| **Adjust Focus Duration** | Click Presets (`15m`, `25m`, `45m`, `60m`) or `[- 5m]` / `[+ 5m]` |
-| **Export Daily Standup** | Click `Export Daily Standup Debrief` in Patrol or Dashboard Tab |
-| **Toggle Bat-Signal Aura** | Click `⚡ Bat-Signal Mode` in Dashboard Tab |
+| **Switch HUD Tabs** | `Alt + 1` .. `Alt + 5` (when not typing in a text field) |
+| **Lock / Unlock Objective** | Click `◎` / `◈` on any active case in Case Files |
 
-> [!TIP]
-> **Custom Hotkeys**: Omarchy lets you toggle bar widgets via their slot number (e.g. `SUPER + CTRL + 1` if BatPuter is in slot 1). If you want a dedicated custom keybind, add this to your `~/.config/hypr/hyprland.conf`:
-> ```ini
-> bind = SUPER, B, exec, omarchy-shell batputer toggle
-> ```
+Optional custom Hyprland binding (`~/.config/hypr/hyprland.conf`):
+```ini
+bind = SUPER, B, exec, omarchy-shell batputer toggle
+```
 
 ---
 
-## 📦 Installation
+## Installation & Updates
 
-Install directly via the Omarchy Plugin Manager:
-
+Install from the Omarchy Plugin Manager:
 ```bash
 omarchy plugin add https://github.com/phaze7r/batputer.git --enable
 ```
 
----
-
-## 🤖 IPC & Scripting Commands
-
-BatPuter exposes IPC endpoints for custom Hyprland keybinds and scripts:
-
+Update an existing install:
 ```bash
-# Toggle HUD open / close
-omarchy-shell batputer toggle
+omarchy plugin update batputer
+```
 
-# Focus Patrol Timer Controls
-omarchy-shell batputer startFocus
-omarchy-shell batputer pauseFocus
-omarchy-shell batputer resetFocus
-
-# Toggle Bat-Signal Beacon
-omarchy-shell batputer toggleSignal
-
-# Request Tactical Briefing from Alfred
-omarchy-shell batputer checkIn
+Optional `shell.json` defaults supported by `manifest.json`:
+```json
+{
+  "focusDuration": 25,
+  "breakDuration": 5,
+  "checkInIntervalMinutes": 30,
+  "enableCheckIns": true,
+  "soundAlerts": true,
+  "showBarCountdown": true
+}
 ```
 
 ---
 
-## 📁 Architecture & Files
+## IPC & Scripting Commands
+
+```bash
+omarchy-shell batputer toggle           # Open / close HUD
+omarchy-shell batputer startFocus       # Start patrol timer
+omarchy-shell batputer pauseFocus       # Pause patrol timer
+omarchy-shell batputer resetFocus       # Reset patrol timer
+omarchy-shell batputer toggleSignal     # Toggle Bat-Signal halo
+omarchy-shell batputer toggleCountdown  # Show / hide live bar countdown pill
+omarchy-shell batputer toggleCheckIns   # Enable / pause periodic Alfred check-ins
+omarchy-shell batputer checkIn          # Trigger immediate Alfred briefing
+```
+
+---
+
+## Localization (`i18n`)
+
+BatPuter reads UI strings from [`i18n/en.json`](i18n/en.json) via `Commons.Translations`, updating live when you change **Setup > Region > Language** without restarting the shell. To contribute a translation, add `i18n/<code>.json` matching an Omarchy locale code (e.g., `da.json`, `pt-BR.json`, `es.json`) with the keys from `en.json`.
+
+---
+
+## Security & Dependencies
+
+- **Bounded Descriptor Reads (`bat_read.py`):** All state files (`~/.config/omarchy/batputer/{config,agenda,notes}.json`) are opened with `O_RDONLY | O_NOFOLLOW | O_NONBLOCK`, verified with `stat.S_ISREG(fstat(fd).st_mode)`, and strictly byte-capped (`os.read(fd, cap + 1)`) before parsing.
+- **Atomic Native Writes:** State updates use write-only Quickshell `FileView` elements (`preload: false`, `watchChanges: false`, `atomicWrites: true`).
+- **No Private Data in `argv`:** Debrief exports and agent briefs stream exclusively through `wl-copy` stdin; `omarchy agent` is launched with zero prompt arguments.
+- **PlainText & Markup Defense:** Every `Text` element uses `Text.PlainText`, `TextArea` uses `TextEdit.PlainText`, and all dynamic strings passed into tooltips or desktop notifications pass through `Storage.neutralizeMarkup(...)`.
+- **External Dependencies:** `python3`, `wl-copy` (`wl-clipboard`), `df`, and optional audio player (`pw-play`, `paplay`, or `aplay`) for completion chimes.
+
+Run the automated test & verification suite:
+```bash
+python3 test_bat_read.py
+omarchy plugin validate .
+omarchy agent look plugin .
+```
+
+---
+
+## Architecture & Files
 
 ```
 batputer/
-├── manifest.json         # Omarchy Quattro Plugin Manifest (v3.1.0)
-├── BarWidget.qml         # Bar integration, radial progress ring, IPC handlers
-├── Panel.qml             # Tactical Operations HUD, Telemetry, Cases, Notes, Alfred
-├── BatmanMaskIcon.qml    # Theme-aware cowl icon with Bat-Signal searchlight halo
-├── Storage.js            # Telemetry, speed formatting, rank calculations & debrief exporter
-├── bat_read.py           # Bounded, symlink-safe, non-blocking state-file reader
+├── manifest.json         # Omarchy Plugin Manifest (v4.0.0)
+├── BarWidget.qml         # Bar widget, idle-safe timers, countdown pill, IPC
+├── Panel.qml             # Controller, bounded I/O, Alfred actions, KeyboardPanel host
+├── HudContent.qml        # Modular 5-tab HUD UI (Patrol, Cases, Notes, Alfred, Dashboard)
+├── BatmanMaskIcon.qml    # Theme-aware cowl icon respecting Style.duration()
+├── Storage.js            # Sanitizers, markup neutralization, Alfred engine, debrief builder
+├── bat_read.py           # Bounded, O_NOFOLLOW, non-blocking regular-file reader
+├── test_bat_read.py      # Descriptor, manifest/i18n, QML invariant, and JS runtime tests
+├── i18n/
+│   └── en.json           # English translation catalog with CLDR plurals
+├── preview.png           # Marketplace hero preview (Dark theme)
+├── CHANGELOG.md          # Release history
 ├── LICENSE               # MIT License
 ├── README.md             # Documentation & showcase
 └── assets/
     ├── batarang.svg      # Vector Dark Knight Batarang blueprint
-    ├── bat_finish.wav    # Cinematic Wayne Tech chime
-    ├── batman_white.png  # Solid white cowl silhouette
-    ├── batman_black.png  # Solid black cowl silhouette
-    └── *.png             # Interface screenshots & preview assets
+    ├── bat_finish.wav    # Wayne Tech completion chime
+    ├── batman_*.png/svg  # Theme-adaptive cowl assets
+    ├── black_Preview_v4.png
+    ├── white_Preview_v4.png
+    ├── ss_v4_bar_*.png   # Idle, patrol countdown, and Bat-Signal bar states
+    └── ss_v4_*_tab.png   # Cases, Notes, Alfred, and Dashboard screenshots
 ```
 
 ---
 
-## 🗑 Uninstallation
-
-To remove the plugin and clean up user state data:
+## Uninstallation
 
 ```bash
 omarchy plugin remove batputer
@@ -198,6 +220,6 @@ omarchy restart shell
 
 ---
 
-## 📄 License
+## License
 
-Distributed under the [MIT License](LICENSE). Built for the [Omarchy](https://omarchy.org) Linux Desktop ecosystem.
+Distributed under the [MIT License](LICENSE). Built for the [Omarchy](https://omarchy.org) desktop ecosystem.

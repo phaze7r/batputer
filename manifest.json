@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "id": "batputer",
   "name": "BatPuter",
-  "version": "3.1.0",
+  "version": "4.0.0",
   "author": "phaze7r",
-  "description": "Gotham-themed tactical productivity HUD for Omarchy with customizable Pomodoro focus, live system telemetry, case files, forensic notes, Alfred comms, and daily standup debrief export.",
+  "description": "Gotham-themed tactical productivity HUD for Omarchy featuring the Batarang chronometer, target-locked objectives, interactive Alfred tactical AI console, live system telemetry, forensic notes, multi-language i18n, and standup debrief export.",
   "kinds": ["bar-widget"],
   "activation": "on-demand",
   "entryPoints": {
@@ -12,7 +12,7 @@
   },
   "barWidget": {
     "displayName": "BatPuter Tactical Productivity HUD",
-    "description": "Tactical AI assistant with Pomodoro Focus Timer, Mission Agenda, Notes, Alfred Check-in Prompts, and Quick Ops.",
+    "description": "Tactical AI assistant with Batarang Chronometer, Target-Locked Case Files, Forensic Notes, Interactive Alfred Console, Live Telemetry, and Quick Ops.",
     "category": "Productivity",
     "allowMultiple": false,
     "defaultSection": "right",
@@ -21,7 +21,8 @@
       "breakDuration": 5,
       "checkInIntervalMinutes": 30,
       "enableCheckIns": true,
-      "soundAlerts": true
+      "soundAlerts": true,
+      "showBarCountdown": true
     }
   }
 }
